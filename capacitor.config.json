@@ -1,0 +1,6 @@
+{
+  "appId": "com.studytogether.app",
+  "appName": "StudyTogether",
+  "webDir": "public",
+  "server": { "url": "__APP_URL__", "cleartext": false }
+}

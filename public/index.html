@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<title>StudyTogether</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#F7F5F0;color:#1C1B1A;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;cursor:pointer}
+h1,h2{margin:0;font-weight:700}
+.shell{display:flex;height:100%;padding-top:env(safe-area-inset-top)}
+.bar{width:14px;flex:none;background:#E4E0D6;display:flex;flex-direction:column;justify-content:flex-end}
+.fill{width:100%;background:#0F766E;height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 12px;gap:10px}
+.top h1{font-size:22px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sub{font-size:13px;color:#5B5852}
+.chip{background:#0F3D3A;color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;flex:none}
+#main{flex:1;min-height:0;overflow-y:auto;padding:0 18px 16px}
+nav{display:flex;border-top:1px solid #E4E0D6;background:#fff;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;min-height:64px;border:0;background:none;color:#5B5852;font-size:12px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+nav button.on{color:#0F766E;font-weight:700}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.timer{background:#0F3D3A;color:#fff;border-radius:20px;padding:18px;text-align:center}
+.timer small{font-size:13px;color:#BFE3DD}
+.big{font-size:60px;font-weight:700;line-height:1.1;margin:4px 0 10px;font-variant-numeric:tabular-nums}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.pre{min-width:56px;min-height:44px;border:1.5px solid #8FC7BF;border-radius:999px;background:transparent;color:#fff;font-weight:600}
+.pre.on{background:#fff;color:#0F3D3A}
+.btn{min-height:48px;padding:0 20px;border:0;border-radius:14px;background:#0F766E;color:#fff;font-weight:600}
+.btn.w{background:#fff;color:#0F3D3A}
+.btn.o{background:transparent;color:#fff;border:1.5px solid #8FC7BF}
+.btn.full{width:100%;margin-top:12px}
+.btn.gray{background:#5B5852}
+input,select{min-height:48px;border:1.5px solid #CFC9BB;border-radius:12px;padding:0 12px;font:inherit;background:#fff;color:#1C1B1A;min-width:0}
+.timer input{width:90px;text-align:center;margin:6px 0 12px;border:0}
+h2{font-size:17px;margin:20px 0 10px}
+.card{background:#fff;border:1px solid #E4E0D6;border-radius:14px;padding:10px 14px}
+.list{display:flex;flex-direction:column;gap:8px}
+.pos{width:40px;height:36px;border-radius:10px;background:#F1EEE6;color:#5B5852;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex:none}
+.pos.g{background:#F5C542;color:#1C1B1A}.pos.f{background:#E4E0D6;color:#1C1B1A}
+.line{display:flex;align-items:center;gap:12px}
+.ai{background:#FDF0DC;border-radius:16px;padding:14px 16px}
+.ai b{display:block;font-size:20px;margin:4px 0}
+.task{width:100%;min-height:64px;text-align:left;color:inherit;display:flex;align-items:center;gap:12px}
+.task.done{opacity:.65}.task.done .tt{text-decoration:line-through}
+.ck{width:24px;height:24px;border:2px solid #0F766E;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center}
+.done .ck{background:#0F766E}
+.ck svg{width:14px;height:14px;fill:none;stroke:transparent;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.done .ck svg{stroke:#fff}
+.tt{font-weight:600;font-size:15px;display:block}
+.add{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.add input{flex:1 1 140px}.add select{flex:1 1 100px}.add .m{flex:0 0 76px}
+.like{margin-top:8px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #0F766E;background:#fff;color:#0F766E;font-weight:600;display:flex;align-items:center;gap:8px}
+.like.on{background:#0F766E;color:#fff}
+.like svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.like.on svg{fill:#fff}
+.pens{display:flex;align-items:center;gap:8px;margin:8px 0 10px}
+.pen{width:44px;height:44px;border-radius:50%;border:3px solid #E4E0D6}
+.pen.on{border-color:#0F766E}
+.clr{margin-left:auto;min-height:44px;padding:0 16px;border:1.5px solid #CFC9BB;border-radius:12px;background:#fff;font-weight:600}
+#svg{display:block;width:100%;height:auto;background:#fff;border:1.5px solid #CFC9BB;border-radius:14px;touch-action:none;cursor:crosshair}
+.login{padding:56px 26px 26px;max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px;height:100%;overflow-y:auto}
+.login h1{font-size:32px}.login label{font-size:13px;font-weight:600}
+.err{color:#A0261A;font-size:14px;min-height:20px}
+.login .btn.o{color:#0F766E;border-color:#0F766E}
+.dot{font-size:12px;color:#5B5852}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (n) => String(Math.floor(n / 60)).padStart(2, '0') + ':' + String(n % 60).padStart(2, '0');
+const ORD = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th', '9th', '10th'];
+const NAV = [['room', 'Room', 'M12 7v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z'], ['tasks', 'Tasks', 'M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2'], ['qa', 'Q&A', 'M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.5A8 8 0 1 1 21 12z'], ['board', 'Board', 'M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4']];
+const PENS = [['#1C1B1A', 'Black pen'], ['#0F766E', 'Teal pen'], ['#B4410A', 'Orange pen']];
+const HEART = 'M12 20s-7-4.4-8.5-9A4.8 4.8 0 0 1 12 7a4.8 4.8 0 0 1 8.5 4c-1.5 4.6-8.5 9-8.5 9z';
+
+// ---------- encryption: everything is encrypted on this phone before it is sent ----------
+const te = new TextEncoder(), td = new TextDecoder();
+const hex = (b) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('');
+const b64 = (u) => { let s = ''; for (let i = 0; i < u.length; i += 8192) s += String.fromCharCode.apply(null, u.subarray(i, i + 8192)); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+let K = null; // AES-GCM key, never leaves this phone
+async function derive(gid, pw) {
+  const g = gid.trim().toLowerCase();
+  const base = await crypto.subtle.importKey('raw', te.encode(pw), 'PBKDF2', false, ['deriveBits']);
+  const master = await crypto.subtle.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', iterations: 310000, salt: te.encode('studytogether/v1/' + g) }, base, 256);
+  const hk = await crypto.subtle.importKey('raw', master, 'HKDF', false, ['deriveBits']);
+  const bits = (info) => crypto.subtle.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt: new Uint8Array(0), info: te.encode(info) }, hk, 256);
+  const [auth, key, gh] = await Promise.all([bits('auth'), bits('enc'), crypto.subtle.digest('SHA-256', te.encode('studytogether/gid/' + g))]);
+  return { gh: hex(gh), auth: hex(auth), key: b64(new Uint8Array(key)) };
+}
+async function enc(o) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, K, te.encode(JSON.stringify(o))));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return b64(out);
+}
+async function dec(s) { const b = unb64(s); return JSON.parse(td.decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, K, b.slice(12)))); }
+
+// ---------- group state: rebuilt on every phone from the same encrypted log ----------
+const fresh = () => ({ title: '', names: [], timer: { total: 1500, left: 1500, running: false, endsAt: 0 }, finishes: [], tasks: [], qs: [], strokes: [] });
+function apply(s, o) {
+  switch (o.k) {
+    case 'snap': return o.state;
+    case 'init': s.title = String(o.title).slice(0, 30); break;
+    case 'join': if (!s.names.includes(o.n)) s.names.push(o.n); break;
+    case 'timer': s.timer = { total: o.total, left: o.left, running: o.running, endsAt: o.endsAt }; if (o.clear) s.finishes = []; break;
+    case 'finish': if (!s.finishes.some((f) => f.n === o.n)) s.finishes.push({ n: o.n, secs: o.secs }); break;
+    case 'tadd': s.tasks.push({ id: o.id, t: o.t, who: o.who, m: o.m, done: false }); s.tasks = s.tasks.slice(-100); break;
+    case 'tdone': { const t = s.tasks.find((x) => x.id === o.id); if (t) t.done = o.done; break; }
+    case 'qadd': s.qs.push({ id: o.id, q: o.q, who: o.who, likes: [] }); s.qs = s.qs.slice(-100); break;
+    case 'qlike': { const q = s.qs.find((x) => x.id === o.id); if (q) { q.likes = q.likes.filter((n) => n !== o.n); if (o.on) q.likes.push(o.n); } break; }
+    case 'stroke': s.strokes.push({ id: o.id, c: o.c, d: o.d, who: o.who }); s.strokes = s.strokes.slice(-400); break;
+    case 'clear': s.strokes = []; break;
+  }
+  return s;
+}
+
+let ws, S = null, cred = null, me = '', tab = 'room', off = 0, pen = PENS[0][0], cur = null, shell = false, retry = 0;
+let lastSeq = 0, opCount = 0, pres = {}, pending = [], chain = Promise.resolve();
+const rid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+try { cred = JSON.parse(localStorage.getItem('st') || 'null'); } catch (e) {}
+
+const send = (o) => ws && ws.readyState === 1 && ws.send(JSON.stringify(o));
+const post = async (o) => send({ t: 'op', d: await enc(o) });
+const eph = async (o) => send({ t: 'eph', d: await enc(o) });
+async function compact() { opCount = 1; send({ t: 'compact', upTo: lastSeq, d: await enc({ k: 'snap', state: S }) }); }
+
+async function connect() {
+  K = await crypto.subtle.importKey('raw', unb64(cred.key), 'AES-GCM', false, ['encrypt', 'decrypt']);
+  ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/ws');
+  ws.onopen = () => { retry = 0; send({ t: 'join', gh: cred.gh, auth: cred.auth, create: !!cred.create }); };
+  ws.onmessage = (e) => { const m = JSON.parse(e.data); chain = chain.then(() => onMsg(m)).catch(() => {}); };
+  ws.onclose = () => { if (shell) setTimeout(connect, Math.min(5000, 600 * ++retry)); };
+}
+async function onMsg(m) {
+  if (m.t === 'err') { localStorage.removeItem('st'); shell = false; return login(m.m); }
+  if (m.t === 'ready') {
+    off = m.now - Date.now(); lastSeq = 0; let s = fresh();
+    for (const r of m.ops) { try { s = apply(s, await dec(r.d)); } catch (e) { /* skip unreadable */ } lastSeq = Math.max(lastSeq, r.seq); }
+    S = s; opCount = m.ops.length; me = cred.name;
+    pending = pending.filter((p) => !S.strokes.some((x) => x.id === p.id));
+    const wasNew = cred.create; cred.create = false;
+    localStorage.setItem('st', JSON.stringify(cred));
+    if (wasNew && !S.title) await post({ k: 'init', title: cred.gid });
+    if (!S.names.includes(me)) await post({ k: 'join', n: me });
+    eph({ k: 'hello', n: me });
+    if (opCount > 400) compact();
+    if (!shell) build(); else update();
+  } else if (m.t === 'op') {
+    if (m.seq <= lastSeq) return;
+    off = m.now - Date.now(); lastSeq = m.seq; opCount++;
+    const o = await dec(m.d); S = apply(S, o);
+    if (o.k === 'stroke') pending = pending.filter((p) => p.id !== o.id);
+    if (opCount > 600 && Math.random() < 0.2) compact();
+    update();
+  } else if (m.t === 'eph') {
+    const o = await dec(m.d);
+    if (o.k === 'hello' || o.k === 'here') { pres[o.n] = Date.now(); if (o.k === 'hello') eph({ k: 'here', n: me }); update(); }
+  }
+}
+
+function login(msg) {
+  $('#app').innerHTML = `<div class="login"><h1>StudyTogether</h1><div class="sub">One login for the whole group. One friend creates it; everyone else joins with the same ID and password. Your group's data is encrypted on your phone, so the server can't read it. Pick a long password.</div>
+  <label for="nm">Your name</label><input id="nm" autocomplete="nickname" maxlength="20" value="${esc((cred && cred.name) || '')}">
+  <label for="gid">Group ID</label><input id="gid" autocapitalize="none" maxlength="30" value="${esc((cred && cred.gid) || '')}">
+  <label for="pw">Group password</label><input id="pw" type="password">
+  <div class="err" id="err">${esc(msg || '')}</div>
+  <button class="btn" data-go="1">Create group</button><button class="btn o" data-go="0">Join group</button></div>`;
+  $('#app').onclick = async (e) => {
+    const b = e.target.closest('[data-go]'); if (!b) return;
+    const gid = $('#gid').value.trim(), pw = $('#pw').value, name = ($('#nm').value.trim() || 'Friend').slice(0, 20);
+    if (!gid || !pw) return ($('#err').textContent = 'Enter a group ID and a password.');
+    if (!(window.crypto && crypto.subtle)) return ($('#err').textContent = 'Encryption needs a secure (https) address.');
+    $('#err').textContent = 'Securing your group…';
+    const k = await derive(gid, pw);
+    cred = { gid, name, gh: k.gh, auth: k.auth, key: k.key, create: b.dataset.go === '1' };
+    if (ws) { ws.onclose = null; ws.close(); }
+    connect();
+  };
+}
+function build() {
+  shell = true;
+  $('#app').onclick = null;
+  $('#app').innerHTML = `<div class="shell"><div class="bar" aria-hidden="true"><div class="fill" id="fill"></div></div><div class="col">
+  <div class="top"><div style="min-width:0"><h1 id="gname"></h1><div class="sub" id="who"></div></div><div class="chip" id="chip">25:00</div></div>
+  <div id="main"></div><nav>${NAV.map(([k, l, d]) => `<button data-tab="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>${l}</button>`).join('')}</nav></div></div>`;
+  $('nav').onclick = (e) => { const b = e.target.closest('[data-tab]'); if (b) setTab(b.dataset.tab); };
+  $('#main').onclick = onMain;
+  setTab(tab);
+}
+function setTab(t) {
+  tab = t;
+  document.querySelectorAll('nav button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+  const M = $('#main');
+  if (t === 'room') {
+    M.innerHTML = `<div class="timer"><small>Group timer</small><div class="big" id="clk"></div>
+    <div class="row" id="pres">${[15, 25, 45, 60].map((m) => `<button class="pre" data-act="set" data-v="${m}">${m}m</button>`).join('')}</div>
+    <div style="margin-top:10px"><small><label for="mins">Or set your own minutes</label></small><br><input id="mins" type="number" min="1" max="180"></div>
+    <div class="row"><button class="btn w" data-act="toggle" id="run">Start</button><button class="btn o" data-act="reset">New round</button></div></div>
+    <button class="btn full" data-act="finish" id="fin">I'm done</button><h2>Finish order</h2><div class="list" id="lb"></div>`;
+    $('#mins').onchange = (e) => setMins(+e.target.value);
+  }
+  if (t === 'tasks') M.innerHTML = `<div class="ai"><small>AI estimate</small><b id="eta"></b><div class="sub">A starting estimate from the minutes planned plus a safety margin. Learning from your group's history comes next.</div></div>
+    <div class="line" style="justify-content:space-between"><h2>Today's tasks</h2><div class="sub" id="cnt"></div></div><div class="list" id="tl"></div>
+    <div class="add"><input id="tn" placeholder="New task" aria-label="Task" maxlength="80"><select id="tw" aria-label="Assign to"></select><input class="m" id="tm" type="number" value="30" aria-label="Minutes"><button class="btn" data-act="addtask">Add</button></div>`;
+  if (t === 'qa') M.innerHTML = `<h2 style="margin-top:0">Questions from the group</h2><div class="list" id="ql"></div>
+    <div class="add"><input id="qn" placeholder="Ask your group" aria-label="Question" maxlength="160"><button class="btn" data-act="addq">Ask</button></div>`;
+  if (t === 'board') {
+    M.innerHTML = `<h2 style="margin-top:0">Digital board</h2><div class="sub">Everyone draws at once. Only this group sees it.</div>
+    <div class="pens">${PENS.map(([c, l]) => `<button class="pen" data-pen="${c}" aria-label="${l}" style="background:${c}"></button>`).join('')}<button class="clr" data-act="clear">Clear</button></div>
+    <svg id="svg" viewBox="0 0 336 470" role="img" aria-label="Shared drawing board"><g id="sk"></g><path id="cp" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+    const svg = $('#svg');
+    const pt = (e) => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) * 336 / r.width, (e.clientY - r.top) * 470 / r.height]; };
+    const path = (p) => (p.length === 1 ? [p[0], [p[0][0] + 0.1, p[0][1]]] : p).map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(0) + ' ' + q[1].toFixed(0)).join(' ');
+    const show = () => { $('#cp').setAttribute('d', cur ? path(cur.pts) : ''); $('#cp').setAttribute('stroke', pen); };
+    svg.onpointerdown = (e) => { svg.setPointerCapture(e.pointerId); cur = { pts: [pt(e)] }; show(); };
+    svg.onpointermove = (e) => { if (cur) { cur.pts.push(pt(e)); show(); } };
+    svg.onpointerup = svg.onpointercancel = () => {
+      if (!cur) return;
+      const s = { k: 'stroke', id: rid(), c: pen, d: path(cur.pts), who: me };
+      pending.push(s); post(s); cur = null; show(); update();
+    };
+  }
+  update();
+}
+function setMins(m) {
+  if (S.timer.running) return;
+  const t = Math.max(1, Math.min(180, Math.round(m) || 25)) * 60;
+  post({ k: 'timer', total: t, left: t, running: false, endsAt: 0, clear: true });
+}
+function onMain(e) {
+  const p = e.target.closest('[data-pen]'); if (p) { pen = p.dataset.pen; return update(); }
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, id = b.dataset.id, T = S.timer;
+  if (a === 'set') setMins(+b.dataset.v);
+  if (a === 'toggle') {
+    if (T.running) post({ k: 'timer', total: T.total, left: secsLeft(), running: false, endsAt: 0 });
+    else if (T.left > 0) post({ k: 'timer', total: T.total, left: T.left, running: true, endsAt: Date.now() + off + T.left * 1000 });
+  }
+  if (a === 'reset') post({ k: 'timer', total: T.total, left: T.total, running: false, endsAt: 0, clear: true });
+  if (a === 'finish') { const secs = T.total - secsLeft(); if (secs > 0 && !S.finishes.some((f) => f.n === me)) post({ k: 'finish', n: me, secs }); }
+  if (a === 'tt') { const t = S.tasks.find((x) => x.id === id); if (t) post({ k: 'tdone', id, done: !t.done }); }
+  if (a === 'like') { const q = S.qs.find((x) => x.id === id); if (q) post({ k: 'qlike', id, n: me, on: !q.likes.includes(me) }); }
+  if (a === 'clear') post({ k: 'clear' });
+  if (a === 'addtask') { const t = $('#tn').value.trim(); if (t) { post({ k: 'tadd', id: rid(), t, who: $('#tw').value || me, m: Math.max(5, Math.min(300, +$('#tm').value || 30)) }); $('#tn').value = ''; } }
+  if (a === 'addq') { const q = $('#qn').value.trim(); if (q) { post({ k: 'qadd', id: rid(), q, who: me }); $('#qn').value = ''; } }
+}
+function secsLeft() { const T = S.timer; return T.running ? Math.max(0, Math.ceil((T.endsAt - (Date.now() + off)) / 1000)) : T.left; }
+function tick() {
+  if (!S || !shell) return;
+  const l = secsLeft(), T = S.timer;
+  $('#chip').textContent = fmt(l);
+  $('#fill').style.height = ((T.total - l) / T.total * 100) + '%';
+  if ($('#clk')) {
+    $('#clk').textContent = fmt(l);
+    $('#run').textContent = T.running && l > 0 ? 'Pause' : l === 0 ? "Time's up" : l < T.total ? 'Resume' : 'Start';
+  }
+}
+function update() {
+  if (!S || !shell) return;
+  const members = S.names.map((n) => ({ n, on: n === me || (pres[n] && Date.now() - pres[n] < 40000) }));
+  $('#gname').textContent = S.title || cred.gid;
+  $('#who').textContent = 'Signed in as ' + me + ' · ' + members.filter((m) => m.on).length + ' online';
+  document.querySelectorAll('.pen').forEach((b) => b.classList.toggle('on', b.dataset.pen === pen));
+  const T = S.timer;
+  if (tab === 'room') {
+    document.querySelectorAll('.pre').forEach((b) => b.classList.toggle('on', +b.dataset.v * 60 === T.total));
+    if (document.activeElement !== $('#mins')) $('#mins').value = Math.round(T.total / 60);
+    const mine = S.finishes.some((f) => f.n === me);
+    $('#fin').textContent = mine ? 'Your time is saved' : "I'm done"; $('#fin').classList.toggle('gray', mine);
+    const fin = [...S.finishes].sort((a, b) => a.secs - b.secs);
+    const rest = members.filter((m) => !fin.some((f) => f.n === m.n));
+    $('#lb').innerHTML = fin.map((f, i) => `<div class="card line"><div class="pos ${i ? 'f' : 'g'}">${ORD[i] || (i + 1) + 'th'}</div><b style="flex:1">${esc(f.n)}</b><b>${fmt(f.secs)}</b></div>`).join('') +
+      rest.map((m) => `<div class="card line"><div class="pos">–</div><b style="flex:1">${esc(m.n)}</b><span class="sub">${m.on ? 'Working' : 'Offline'}</span></div>`).join('');
+  }
+  if (tab === 'tasks') {
+    const rem = S.tasks.filter((t) => !t.done).reduce((a, t) => a + t.m, 0), est = Math.round(rem * 1.15);
+    $('#eta').textContent = S.tasks.length === 0 ? 'Add your first task' : est === 0 ? 'All tasks done. Nice work.' : (est >= 60 ? Math.floor(est / 60) + 'h ' : '') + (est % 60) + 'm of work left today';
+    $('#cnt').textContent = S.tasks.filter((t) => t.done).length + ' of ' + S.tasks.length + ' done';
+    $('#tl').innerHTML = S.tasks.map((t) => `<button class="card task ${t.done ? 'done' : ''}" data-act="tt" data-id="${esc(t.id)}"><span class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><span><span class="tt">${esc(t.t)}</span><span class="sub">Assigned to ${esc(t.who)} · ${t.m} min</span></span></button>`).join('');
+    const sel = $('#tw'), v = sel.value || me, html = members.map((m) => `<option ${m.n === v ? 'selected' : ''}>${esc(m.n)}</option>`).join('');
+    if (sel.dataset.h !== html) { sel.innerHTML = html; sel.dataset.h = html; }
+  }
+  if (tab === 'qa') {
+    $('#ql').innerHTML = S.qs.length ? S.qs.map((q) => `<div class="card"><b>${esc(q.q)}</b><div class="sub">Asked by ${esc(q.who)}</div><button class="like ${q.likes.includes(me) ? 'on' : ''}" data-act="like" data-id="${esc(q.id)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${HEART}"/></svg>Appreciate · ${q.likes.length}</button></div>`).join('') : '<div class="sub">No questions yet. Ask the first one below.</div>';
+  }
+  if (tab === 'board') $('#sk').innerHTML = S.strokes.concat(pending.filter((p) => !S.strokes.some((x) => x.id === p.id))).map((s) => `<path d="${esc(s.d)}" fill="none" stroke="${esc(s.c)}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+  tick();
+}
+setInterval(tick, 250);
+setInterval(() => { if (shell && S) { eph({ k: 'here', n: me }); update(); } }, 15000);
+if (cred && cred.gh) connect(); else login();
+</script>
+</body>
+</html>
